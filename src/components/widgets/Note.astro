@@ -1,13 +1,56 @@
 ---
 import { Icon } from 'astro-icon/components';
+import Button from '../ui/Button.astro';
 ---
 
-<section class="bg-blue-50 dark:bg-slate-800 not-prose">
+<section class="bg-blue-50 dark:bg-slate-800 not-prose p-6">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-md text-center font-medium">
-    <span class="font-bold">
-      <Icon name="tabler:info-square" class="w-5 h-5 inline-block align-text-bottom" /> Philosophy:</span
-    > Our organizational philosophy is anchored on Sustainable Development <span class="font-bold text-primary"
-      >Goal 1: “End poverty in all its forms everywhere"</span
-    >
+    <div class="mb-4">
+      <span class="font-bold">
+        <Icon name="tabler:info-square" class="w-5 h-5 inline-block align-text-bottom" /> Philosophy:</span
+      > Our organizational philosophy is anchored on Sustainable Development <span class="font-bold text-primary"
+        >Goal 1: “End poverty in all its forms everywhere"</span
+      >
+    </div>
+    <div id="details" class="hidden">
+      <p class="font-medium italic">
+        We are convinced that at the root of Africa’s problems with development is endemic poverty: the systemic and
+        ingrained economic condition where a significant portion of the population consistently experiences low income,
+        lack of access to basic resources, and limited opportunities for improvement. We believe that the phenomenon of
+        poverty is rooted in various factors such as economic inequalities, bad governance, social structures,
+        insufficient educational opportunities, and inadequate access to healthcare, creating a cycle that is
+        challenging to break without targeted interventions. Therefore, we seek to identify and illuminate challenges
+        impeding Africa's development and advocate for evidence-based sustainable policy solutions.
+      </p>
+      <br />
+      <p class="font-medium italic">
+        We are committed to conducting rigorous research and analysis to unearth the root causes of these challenges and
+        provide evidence-based solutions that empower communities, governments, and stakeholders. We believe in a future
+        where every African nation thrives, where prosperity is shared equitably, and where unnecessary obstacles do not
+        impede development. Our organization is dedicated to serving as a catalyst for positive change and empowering
+        African nations to break free from poverty in all its forms.
+      </p>
+    </div>
+  </div>
+  <div class="flex flex-row justify-center items-center w-full">
+    <Button text="Read more" class="" id="read-more" />
   </div>
 </section>
+
+<script>
+  const buttonElement = document?.getElementById('read-more');
+  buttonElement?.addEventListener('click', handleClick);
+
+  function handleClick() {
+    const element = document.getElementById('details');
+    if (element?.classList.contains('hidden')) {
+      element.classList.remove('hidden');
+      element?.classList.add('block');
+      buttonElement!.textContent = 'Read less';
+    } else {
+      element?.classList.remove('block');
+      element?.classList.add('hidden');
+      buttonElement!.textContent = 'Read more';
+    }
+  }
+</script>
