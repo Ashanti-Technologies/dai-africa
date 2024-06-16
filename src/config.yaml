@@ -11,20 +11,20 @@ metadata:
   title:
     default: DAI-Africa
     template: '%s — DAI-Africa'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+  description: "“Empowering the future of Africa by addressing poverty: Unveiling Bottlenecks, Crafting Solutions"
   robots:
     index: true
     follow: true
   openGraph:
     site_name: DAI-Africa
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/logo-small.jpeg'
         width: 1200
         height: 628
     type: website
   twitter:
-    handle: '@onwidget'
-    site: '@onwidget'
+    handle: '@dai-africa'
+    site: '@dai-africa'
     cardType: summary_large_image
 
 i18n:
