@@ -5,6 +5,9 @@ import Hero from '~/components/widgets/Hero.astro';
 import Note from '~/components/widgets/Note.astro';
 import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Button from '~/components/ui/Button.astro';
 
 const metadata = {
   title: 'DAI-Africa — Africa without poverty',
@@ -20,8 +23,7 @@ const metadata = {
       {
         variant: 'primary',
         text: 'Our Theory of Change',
-        href: 'https://github.com/onwidget/astrowind',
-        target: '_blank',
+        href: '/theory-of-change',
         icon: 'tabler:refresh',
       },
       // { text: 'Learn more', href: '#features' },
@@ -88,7 +90,7 @@ const metadata = {
     title="We hold the following as core values we cherish and allow ourselves to be guided by:"
     items={[]}
     image={{
-      src: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+      src: '~/assets/images/indepth.jpeg',
       alt: 'Colorful Image',
     }}
   >
@@ -112,7 +114,7 @@ const metadata = {
     isAfterContent
     items={[]}
     image={{
-      src: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2194&q=80',
+      src: '~/assets/images/evidence.jpeg',
       alt: 'Blueprint Image',
     }}
   >
@@ -138,7 +140,7 @@ const metadata = {
     isAfterContent
     items={[]}
     image={{
-      src: 'https://images.unsplash.com/photo-1611462985358-60d3498e0364?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+      src: '~/assets/images/inclusivity.png',
       alt: 'Astronauts Image',
     }}
   >
@@ -160,7 +162,7 @@ const metadata = {
     isAfterContent
     items={[]}
     image={{
-      src: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2194&q=80',
+      src: '~/assets/images/accountability.jpeg',
       alt: 'Blueprint Image',
     }}
   >
@@ -187,7 +189,7 @@ const metadata = {
     isAfterContent
     items={[]}
     image={{
-      src: 'https://images.unsplash.com/photo-1611462985358-60d3498e0364?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80',
+      src: '~/assets/images/capacity.jpeg',
       alt: 'Astronauts Image',
     }}
   >
@@ -204,4 +206,65 @@ const metadata = {
       <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
     </Fragment>
   </Content>
+
+  <Steps2
+    title="Reach out to us"
+    subtitle="Have questions? Feel free to contact us using the form below. We're here to help!"
+    callToAction={{
+      text: 'Contact us',
+      href: 'tel:+233249517865',
+    }}
+    items={[
+      {
+        title: 'Email us',
+        description: 'info@dai-africa.org',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Call us',
+        description: '+233 (24) 951-7865',
+        icon: 'tabler:headset',
+      },
+      {
+        title: 'Follow us',
+        description: '@dai-africa',
+        icon: 'tabler:brand-facebook',
+      },
+    ]}
+  />
+
+  <Features2
+    title="Meet the Team"
+    subtitle="Get to Know the Passionate Professionals Behind Our Success."
+    items={[
+      {
+        title: 'Godfred Bonnah-Nkansah, Ph.D.',
+        description: 'Executive Director',
+        image: {
+          src: '~/assets/images/godfred.jpg',
+          alt: 'godfred',
+        },
+      },
+      {
+        title: 'Fowzia Adiyiah, Ph.D.',
+        description: 'Senior Associate',
+        image: {
+          src: '~/assets/images/fowzia.jpg',
+          alt: 'fowzia',
+        },
+      },
+      {
+        title: 'Gabriel Asante, Ph.D.',
+        description: 'Senior Associate',
+        image: {
+          src: '~/assets/images/gabriel.jpg',
+          alt: 'gabriel',
+        },
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
 </Layout>
