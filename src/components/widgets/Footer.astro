@@ -24,7 +24,7 @@ export interface Props {
   theme?: string;
 }
 
-const logo = '~/assets/images/logo-full.png';
+const logo = '~/assets/images/footer-logo.jpeg';
 
 const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme = 'light' } = Astro.props;
 ---
@@ -34,7 +34,7 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 dark:text-slate-300">
     <div class="flex flex-col justify-center items-center w-full gap-4 gap-y-8 sm:gap-8 py-8 md:py-12">
       <div class="mb-2">
-        <Image src={logo} alt="logo" width={300} />
+        <Image src={logo} alt="logo" width={600} class="rounded-lg" />
       </div>
       <p>No.12 Kojotso street, Odorkor - Official Town, Accra -Ghana</p>
       <a class="inline-block font-bold" href="mailto:info@dai-africa.org">Email: info@dai-africa.org</a>
