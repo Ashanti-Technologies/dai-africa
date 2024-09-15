@@ -1,0 +1,282 @@
+---
+import Image from '~/components/common/Image.astro';
+import Layout from '~/layouts/PageLayout.astro';
+
+export const prerender = true;
+---
+
+<Layout
+  metadata={{
+    title: 'Our Team',
+  }}
+>
+  <section class="max-w-4xl lg:mx-auto mt-10 p-6 bg-white shadow-md rounded-lg">
+    <div class="flex flex-col items-start">
+      <div class="flex flex-col md:flex-row items-center">
+        <Image
+          src={'~/assets/images/godfred.jpg'}
+          alt={`Picture of fred`}
+          layout="cover"
+          loading="lazy"
+          decoding="async"
+          aspectRatio="16:9"
+          class="w-48 h-48 object-cover rounded-full mb-4 md:mb-0 md:mr-6"
+        />
+        <div class="text-center md:text-left">
+          <h1 class="text-3xl font-bold mb-2">Godfred Bonnah-Nkansah, Ph.D.</h1>
+          <p class="text-lg text-gray-600 mb-4 font-semibold">Executive Director</p>
+        </div>
+      </div>
+      <div class="flex flex-col my-8 gap-y-6 w-full">
+        <p class="text-base leading-relaxed text-gray-800">
+          Dr. Godfred Bonnah Nkansah is the founder and executive director of DAI-Africa. He has 14 years of working
+          experience in the NGO sector. Before establishing DAI-Africa, he previously worked with local NGOs in Ghana,
+          including Fountain of Life Care and Progressive Excellence Youth Organisation (PEYORG), based in Cape Coast
+          and Elmina respectively as a Project Coordinator. He also worked with Hope for Future Generations (HFFG) based
+          in Accra as the Director of Programmes.
+          <br />
+          <br />
+          Godfred has also worked with international NGOs such as Opportunities Industrialization Centers International (OICI)
+          as a Monitoring and Evaluation Officer for an HIV/AIDS home-based care program in the Central region of Ghana,
+          Marie Stopes International Ghana as the Advocacy Manager and Youth Focal Person, and Talking Hope based in Berlin
+          as Programmes Director. Across the above-named NGOs, He managed projects and programs funded by top donors, including
+          USAID, DANIDA, the Netherlands Embassy in Ghana, DFID, and the Mercator Foundation.
+          <br />
+          <br />
+          Godfred’s professional expertise covers knowledge and experience in policy advocacy, public health, education,
+          climate change, social policy design, implementation, monitoring and evaluation, and youth development. He has
+          participated in the design and implementation of many social policies in Ghana, including the Adolescent Reproductive
+          Health Policy and Strategy of the Ghana Health Service, the Revised National Population Policy, and the current
+          National Youth Policy of Ghana, among others. He has been certificated as an advocacy specialist by the Advance
+          Family Planning Advocacy Training program, provided in collaboration with the Johns Hopkins School of Public Health,
+          Bloomberg.
+          <br />
+          <br />
+          He holds a Ph.D. in Political Science [summa cum laude] from the Corvinus University of Budapest, with a specialization
+          in youth participation in democratic politics, a Master’s degree with distinction in Practising Sustainable Development,
+          with specialization in ICTs for Development from Royal Holloway, University of London, and a Bachelor’s degree
+          in Natural Resources Management with first-class honors from the Kwame Nkrumah University of Science and Technology
+          in Kumasi, Ghana. He has scholarly publications in High Impact Q1 and Q2 journals in the fields of political attitudes
+          and participation behaviors, educational policy, and ICTs for special needs education.
+          <br />
+          <br />
+          Godfred has previously taught academic writing and research design at the postgraduate level at Corvinus University
+          of Budapest and worked with the Centre for Social Sciences at the Hungarian Academy of Sciences as a contract researcher.
+          His current research examines the effect of emergency legislations, such as the declaration of a state of emergency
+          on democratic institutions and civil liberties.
+          <br />
+          <br />
+          Godfred has combined top-level expertise in NGO management, social science research, advocacy, and development
+          policy. He has worked in Ghana, Hungary, and Germany, and has had working visits to several African countries including
+          Nigeria, Rwanda, Uganda, and Kenya. His most recent scientific and advocacy works include the following:
+        </p>
+        <div>
+          <h3 class="font-bold mb-2">Scientific Publications</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li>
+              Nkansah, G.B. and Bartha, A. (2023) Antidemocratic Youth? The influence of youth cohort size and quality
+              of democracy on youth support for democracy. Contemporary Politics, 29 (5), 553-575.
+              <a
+                class="underline cursor-pointer hover:text-primary"
+                href="https://doi.org/10.1080/13569775.2023.2196877"
+                target="_blank">https://doi.org/10.1080/13569775.2023.2196877</a
+              >
+            </li>
+            <li>
+              Quarshie, A. N., Nkansah, G. B., & Oduro-Ofori, E. (2023). How Far Is Progress? Gender Dimensions of
+              Student Enrollment in Higher Education in Ghana: The Case of Kwame Nkrumah University of Science and
+              Technology. SAGE Open, 13(4). <a
+                class="underline cursor-pointer hover:text-primary"
+                href="https://doi.org/10.1177/21582440231220456"
+                target="_blank">https://doi.org/10.1177/21582440231220456</a
+              >.
+            </li>
+
+            <li>
+              Papp, Zs. and Nkansah, G.B. (2023) The political component of COVID-19 vaccine choice. Results from a
+              conjoint experiment. Public Health, 217, 33-40. <a
+                class="underline cursor-pointer hover:text-primary"
+                href="https://doi.org/10.1016/j.puhe.2023.01.014"
+                target="_blank">https://doi.org/10.1016/j.puhe.2023.01.014</a
+              >.
+            </li>
+
+            <li>
+              Nkansah, G.B. (2022). Youth Cohort Size, Structural Socioeconomic Conditions, and Youth Protest Behavior
+              in Democratic Societies (1995–2014). SAGE Open. 12 (2), 1-16.<a
+                class="underline cursor-pointer hover:text-primary"
+                href="https://doi.org/10.1177%2F21582440221096146"
+                target="_blank">https://doi.org/10.1177%2F21582440221096146</a
+              >.
+            </li>
+
+            <li>
+              Nkansah, G. B., & Papp, Z. (2022). Does cohort size matter? Assessing the effect of youth cohort size and
+              peer influence on young people’s electoral participation. Journal of Youth Studies, 26 (7), 859-877.
+              <a
+                class="underline cursor-pointer hover:text-primary"
+                href="https://doi.org/10.1080/13676261.2022.2053666"
+                target="_blank">https://doi.org/10.1080/13676261.2022.2053666</a
+              >
+            </li>
+
+            <li>
+              Asante, G., Nkansah, G. B., & Agbee, D. (2022). (De)centralisation in fee-free policymaking process:
+              Comparative review of Progressive Free Senior High and Free Senior High School policies in Ghana. Policy
+              Futures in Education, 1-24. <a
+                class="underline cursor-pointer hover:text-primary"
+                href="https://doi.org/10.1177/14782103221135919"
+                target="_blank">https://doi.org/10.1177/14782103221135919</a
+              >
+            </li>
+
+            <li>
+              Nkansah, G.B, & Unwin, T. (2010). The contribution of ICTs to the delivery of special educational needs in
+              Ghana: Practices and potential. Information Technology for Development, 16(3), 191–211.
+              <a
+                class="underline cursor-pointer hover:text-primary"
+                href="https://doi.org/10.1080/02681102.2010.497273"
+                target="_blank">https://doi.org/10.1080/02681102.2010.497273</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold mb-2">Advocacy Publications</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li>
+              Nkansah (2018). Testimonies from Kigali, lessons For Ghana.
+              <a
+                class="underline cursor-pointer hover:text-primary break-words"
+                href="https://www.ghanaweb.com/GhanaHomePage/features/Testimonies-from-Kigali-lessons-For-Ghana-708676?fbclid=IwAR3NjwUkPG3EdpaJxCj96FDWjPeljwUwMxzGl_cnIA4ehrjt6G_2CtzJnQk
+"
+                target="_blank"
+              >
+                https://www.ghanaweb.com/GhanaHomePage/features/Testimonies-from-Kigali-lessons-For-Ghana-708676?fbclid=IwAR3NjwUkPG3EdpaJxCj96FDWjPeljwUwMxzGl_cnIA4ehrjt6G_2CtzJnQk
+              </a>
+            </li>
+
+            <li>
+              Nkansah (2019). Testimonies from Kigali, lessons for Ghana II: The menace of teenage pregnancy.
+              <a
+                class="underline cursor-pointer hover:text-primary break-words"
+                href="https://www.myjoyonline.com/testimonies-from-kigali-lessons-for-ghana-ii-the-menace-of-teenage-pregnancy/?fbclid=IwAR1bJS3i44P5I-72tKkceJpA18MTYvv2dAR81NcmF7Xr4Pm8vNBul-6zhu4"
+                target="_blank"
+              >
+                https://www.myjoyonline.com/testimonies-from-kigali-lessons-for-ghana-ii-the-menace-of-teenage-pregnancy/?fbclid=IwAR1bJS3i44P5I-72tKkceJpA18MTYvv2dAR81NcmF7Xr4Pm8vNBul-6zhu4
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl lg:mx-auto mt-10 p-6 bg-white shadow-md rounded-lg">
+    <div class="flex flex-col items-start">
+      <div class="flex flex-col md:flex-row items-center">
+        <Image
+          src={'~/assets/images/fowzia.jpg'}
+          alt={`Picture of fred`}
+          layout="cover"
+          loading="lazy"
+          decoding="async"
+          aspectRatio="16:9"
+          class="w-48 h-48 object-cover rounded-full mb-4 md:mb-0 md:mr-6"
+        />
+        <div class="text-center md:text-left">
+          <h1 class="text-3xl font-bold mb-2">Fowzia Adiyah, Ph.D.</h1>
+          <p class="text-lg text-gray-600 mb-4 font-semibold">Senior Associate</p>
+        </div>
+      </div>
+      <div class="flex flex-col my-8 gap-y-6 w-full">
+        <p class="text-base leading-relaxed text-gray-800">
+          Dr. Fowzia Adiyah is an environmental scientist with expertise in soil carbon, soil nutrients, soil survey and
+          classification, soil organic carbon in relation to climate change, cocoa agroforestry, and forest ecosystems.
+          She also specialised in water management in relation to environmental sustainability and climate change. Dr.
+          Fowzia is also an expert in water contamination with heavy metals.
+          <br />
+          <br />
+          She served as a community development expert with Newmont Ghana Gold Limited to establish the livelihoods of mine-affected
+          farmers in agriculture, land access, and environmental sustainability. She is skilled in community engagement and
+          believes in grassroots and female participation in problem-solving.
+          <br />
+          <br />
+          She is a research scientist with publications in high-impact factor journals relevant to her field. She is a multipurpose-driven
+          person and has a critical interest in both social and applied sciences.
+        </p>
+        <div>
+          <h3 class="font-bold mb-2">Education & Credentials</h3>
+          <ul class="list-disc list-inside space-y-2">
+            <li>Ph.D., (environmental science), Hungarian University of Agriculture and Life Sciences, 2023</li>
+            <li>M.Sc., (environmental science), Kwame Nkrumah University of Science and Technology, 2014</li>
+            <li>B.A., (integrated development studies) University for Development Studies at Wa, 2005</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-4xl lg:mx-auto mt-10 p-6 bg-white shadow-md rounded-lg mb-8">
+    <div class="flex flex-col items-start">
+      <div class="flex flex-col md:flex-row items-center">
+        <Image
+          src={'~/assets/images/gabriel.jpg'}
+          alt={`Picture of fred`}
+          layout="cover"
+          loading="lazy"
+          decoding="async"
+          aspectRatio="16:9"
+          class="w-48 h-48 object-cover rounded-full mb-4 md:mb-0 md:mr-6"
+        />
+        <div class="text-center md:text-left">
+          <h1 class="text-3xl font-bold mb-2">Gabriel Asante, Ph.D.</h1>
+          <p class="text-lg text-gray-600 mb-4 font-semibold">Senior Associate</p>
+        </div>
+      </div>
+      <div class="flex flex-col my-8 gap-y-6 w-full">
+        <p class="text-base leading-relaxed text-gray-800">
+          Gabriel Asante holds a Master of Philosophy (MPhil) degree in Political Science from Kwame Nkrumah University
+          of Science and Technology, Kumasi, Ghana. Before completing his Ph.D. at Corvinus University of Budapest,
+          Hungary, he worked as a field officer for leading Market Research institutions, including Kantar TNS and
+          El-Para Consult, Ghana. He also worked as a Partnerships Manager for the Youth Employment Agency, a government
+          agency in Ghana that connects and provides job opportunities for the youth of Ghana.
+
+          <br />
+          <br />
+          His research interests are primarily concentrated on public policies focusing on educational policies within the
+          Sub-Saharan African region. Through this, he has been contributing to the public debate on this topic through his
+          editorials in mainstream media (TV, Radio, newspaper and social media) space in Ghana and beyond. During his PhD
+          studies, he has attended several international conferences, including Conference on Policy Process Research (by
+          the University of Colorado, Denver); the Social Policy in Africa Conference (by Development of Social Science Research
+          in Africa and the University of South Africa) and International Conference on Public Policy (by International Public
+          Policy Association and Toronto Metropolitan University)
+          <br />
+          <br />
+          His paper presented at the 1st Association of Hungarian PhD and DLA Candidates Scientific Conference in 2022 won
+          the first prize winner of the Social, Economics, Business and Communication Session. In addition, he has published
+          his works in leading Q1 and Q2 journals in education and social sciences, including Educational Review, Policy
+          Futures in Education, SAGE Open and Cogent Social Sciences. He also serves as a reviewer for some journals in Education.
+          He has taught in Masters classes and supervised Masters students’ thesis at the Department of Public Policy and
+          Management of the University.
+          <br />
+          <br />
+          His current empirical research focuses on unraveling the drivers of fee-free policies across the Sub-Saharan African
+          region with the ambition and the potential to develop a theoretical framework that better explains policy processes
+          in developing democracies.
+          <br />
+          <br />
+          In addition to the pursuit of academic excellence, Gabriel has contributed significantly to the welfare of others.
+          He served as the president of the Ghana Students Association in Hungary from 2021-2022. During his tenure, he served
+          as the chairperson of the student body receiving Ghanaians and later all Africans who were fleeing war zone Ukraine
+          to Hungary for safety during the beginning of the Russo-Ukraine War. This adventurous journey led him and his team
+          to provide humanitarian relief to over 1,400 Africans fleeing war. His efforts were recognized by Ohio University,
+          USA, and he was awarded as the 2023 African Hero of the Year – an award given to an African or Africanist who is
+          contributing to the development and advancement of the African continent and people of African descent on the continent
+          or in the diaspora.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
