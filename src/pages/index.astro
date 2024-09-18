@@ -7,6 +7,7 @@ import Features from '~/components/widgets/Features.astro';
 import Content from '~/components/widgets/Content.astro';
 import Steps2 from '~/components/widgets/Steps2.astro';
 import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
   title: 'DAI-Africa — Africa without poverty',
@@ -206,30 +207,16 @@ const metadata = {
     </Fragment>
   </Content>
 
-  <Steps2
-    title="Reach out to us"
-    subtitle="Have questions? Feel free to contact us using the form below. We're here to help!"
-    callToAction={{
-      text: 'Contact us',
-      href: 'tel:+233249517865',
-    }}
-    items={[
+  <CallToAction
+    actions={[
       {
-        title: 'Email us',
-        description: 'info@dai-africa.org',
-        icon: 'tabler:mail',
-      },
-      {
-        title: 'Call us',
-        description: '+233 (24) 951-7865',
-        icon: 'tabler:headset',
-      },
-      {
-        title: 'Follow us',
-        description: '@dai-africa',
-        icon: 'tabler:brand-facebook',
+        variant: 'primary',
+        text: 'View our Projects',
+        href: '/projects',
       },
     ]}
+    title="Ready to make a difference?"
+    subtitle="Join us in our mission to create a prosperous and resilient Africa. Together, we can make a lasting impact."
   />
 
   <Features2
@@ -266,4 +253,30 @@ const metadata = {
       <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
     </Fragment>
   </Features2>
+
+  <Steps2
+    title="Reach out to us"
+    subtitle="Have questions? Feel free to contact us using the form below. We're here to help!"
+    callToAction={{
+      text: 'Contact us',
+      href: 'tel:+233249517865',
+    }}
+    items={[
+      {
+        title: 'Email us',
+        description: 'info@dai-africa.org',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Call us',
+        description: '+233 (24) 951-7865',
+        icon: 'tabler:headset',
+      },
+      {
+        title: 'Follow us',
+        description: '@dai-africa',
+        icon: 'tabler:brand-facebook',
+      },
+    ]}
+  />
 </Layout>

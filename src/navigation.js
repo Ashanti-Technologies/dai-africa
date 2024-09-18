@@ -119,6 +119,10 @@ export const headerData = {
       href: getPermalink("/our-team"),
     },
     {
+      text: 'Projects',
+      href: getPermalink("/projects"),
+    },
+    {
       text: 'Theory of Change',
       href: getPermalink("/theory-of-change"),
     },
