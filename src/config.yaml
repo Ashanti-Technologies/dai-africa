@@ -18,7 +18,7 @@ metadata:
   openGraph:
     site_name: DAI-Africa
     images:
-      - url: '~/assets/images/logo-small.jpeg'
+      - url: '~/assets/images/logo-small.png'
         width: 1200
         height: 628
     type: website

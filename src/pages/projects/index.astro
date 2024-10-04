@@ -1,6 +1,8 @@
 ---
 import Headline from '~/components/blog/Headline.astro';
+import ItemGrid2 from '~/components/ui/ItemGrid2.astro';
 import Layout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
 ---
 
 <Layout
@@ -18,5 +20,39 @@ import Layout from '~/layouts/PageLayout.astro';
       subtitle="DAI-Africa has been involved in various projects impacting the lives of many people across Africa."
       >Our Projects</Headline
     >
+    <ItemGrid2
+      items={[
+        {
+          title: 'Understanding the Democratic by the Demographic: Youth bulge and youth political behavior in Africa',
+          description:
+            'DAI-Africa undertakes research projects that seek to understand the nexus between youth demographics and youth politics in Africa.',
+
+          href: getPermalink('/projects/youth-bulge-and-youth-political-behavior-in-africa'),
+          image: {
+            src: '~/assets/images/youth-bulge.png',
+            alt: 'Youth Bulge',
+          },
+        },
+        {
+          title: 'Effective Population Management: The Role of the Clergy Project',
+          description:
+            'DAI-Africa is partnering with Marie Stopes Ghana to promote advocacy for family planning education and services through the Clergy in Ghana. The project seeks to create a supportive environment for reproductive health education and services, contributing to the broader national strategy for effective population management.',
+          image: {
+            src: '~/assets/images/clergy.jpeg',
+            alt: 'Clergy Project',
+          },
+          href: getPermalink('/projects/effective-population-management-the-role-of-the-clergy-project'),
+        },
+      ]}
+      columns={2}
+      classes={{
+        container: 'gap-4 md:gap-6',
+        panel:
+          'rounded-lg shadow-[0_4px_30px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur border border-[#ffffff29] bg-white dark:bg-slate-900 p-6',
+        // panel:
+        //   "text-center bg-page items-center md:text-left rtl:md:text-right md:items-start p-6 p-6 rounded-md shadow-xl dark:shadow-none dark:border dark:border-slate-800",
+        icon: 'w-12 h-12 mb-6 text-primary',
+      }}
+    />
   </section>
 </Layout>
