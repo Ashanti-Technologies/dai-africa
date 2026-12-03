@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { NavLink } from "@/components/nav-link";
 import NextImage from "next/image";
 import { Image as SanityNextImage } from "next-sanity/image";
 import { PortableText, type PortableTextComponents } from "next-sanity";
@@ -10,12 +12,25 @@ export function Container({ className = "", children }: { className?: string; ch
   return <div className={`mx-auto w-full max-w-6xl px-5 sm:px-8 ${className}`}>{children}</div>;
 }
 
-/** Concentric arcs taken from the logo mark; decorative only. */
-export function Arcs({ className = "" }: { className?: string }) {
+/**
+ * Concentric arcs taken from the logo mark; decorative only.
+ * `animated` draws them in on load, then drifts; "scroll" draws them as they scroll into view.
+ */
+export function Arcs({ className = "", animated = false }: { className?: string; animated?: boolean | "scroll" }) {
+  const cls = animated === "scroll" ? "arcs-animated arcs-scroll" : animated ? "arcs-animated" : "";
   return (
-    <svg viewBox="0 0 400 400" aria-hidden="true" className={className} fill="none" strokeWidth="22">
+    <svg viewBox="0 0 400 400" aria-hidden="true" className={`${cls} ${className}`} fill="none" strokeWidth="22">
       {[70, 120, 170, 220, 270].map((r, i) => (
-        <circle key={r} cx="400" cy="400" r={r} stroke={i < 2 ? "var(--color-sand)" : "var(--color-brand)"} opacity={0.9 - i * 0.14} />
+        <circle
+          key={r}
+          cx="400"
+          cy="400"
+          r={r}
+          pathLength={1}
+          stroke={i < 2 ? "var(--color-sand)" : "var(--color-brand)"}
+          opacity={0.9 - i * 0.14}
+          style={animated === true ? { animationDelay: `${0.15 + i * 0.12}s` } : undefined}
+        />
       ))}
     </svg>
   );
@@ -70,11 +85,11 @@ export function RichText({ value, className = "" }: { value?: { _type: string; _
 export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title: string; intro?: string | null }) {
   return (
     <header className="relative overflow-hidden border-b border-line bg-paper-2">
-      <Arcs className="pointer-events-none absolute -right-16 -bottom-24 h-80 w-80 opacity-60 sm:h-[26rem] sm:w-[26rem]" />
+      <Arcs animated className="pointer-events-none absolute -right-16 -bottom-24 h-80 w-80 opacity-60 sm:h-[26rem] sm:w-[26rem]" />
       <Container className="relative py-16 sm:py-24">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="mt-3 max-w-3xl font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-lg text-ink-soft sm:text-xl">{intro}</p>}
+        {eyebrow && <p className="eyebrow rise">{eyebrow}</p>}
+        <h1 style={{ animationDelay: "80ms" }} className="rise mt-3 max-w-3xl font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl">{title}</h1>
+        {intro && <p style={{ animationDelay: "160ms" }} className="rise mt-5 max-w-2xl text-lg text-ink-soft sm:text-xl">{intro}</p>}
       </Container>
     </header>
   );
@@ -136,8 +151,8 @@ export function Citation({ pub, showAbstract = false }: { pub: Publication; show
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <Container className="flex h-18 items-center justify-between gap-6">
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+      <Container className="site-header-bar flex h-18 items-center justify-between gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="DAI-Africa home">
           <NextImage src="/brand/logo-horizontal.png" alt="DAI-Africa — Development Advocacy Initiative – Africa" width={180} height={56} preload />
         </Link>
@@ -145,9 +160,11 @@ export function Header() {
           <ul className="flex items-center gap-7 text-[0.95rem] font-medium text-ink">
             {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="hover:text-brand-dark">
-                  {n.label}
-                </Link>
+                <Suspense fallback={<Link href={n.href} className="nav-link hover:text-brand-dark">{n.label}</Link>}>
+                  <NavLink href={n.href} className="nav-link hover:text-brand-dark">
+                    {n.label}
+                  </NavLink>
+                </Suspense>
               </li>
             ))}
             <li>
@@ -166,9 +183,11 @@ export function Header() {
             <ul className="flex flex-col">
               {[{ href: "/", label: "Home" }, ...NAV].map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="block rounded-lg px-3 py-2.5 hover:bg-paper-2">
-                    {n.label}
-                  </Link>
+                  <Suspense fallback={<Link href={n.href} className="block rounded-lg px-3 py-2.5 hover:bg-paper-2">{n.label}</Link>}>
+                    <NavLink href={n.href} className="block rounded-lg px-3 py-2.5 hover:bg-paper-2 aria-[current=page]:bg-paper-2 aria-[current=page]:font-semibold aria-[current=page]:text-brand-dark">
+                      {n.label}
+                    </NavLink>
+                  </Suspense>
                 </li>
               ))}
               <li>
