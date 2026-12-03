@@ -1,26 +1,56 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Palette sampled from the DAI-Africa logo (green #509058, sand #C0A068, maroon #902038). */
+@theme {
+  --color-brand: #4f915a;
+  --color-brand-dark: #2f6b3a;
+  --color-brand-deep: #1e4727;
+  --color-sand: #c4a26b;
+  --color-maroon: #8f2339;
+  --color-ink: #1c2620;
+  --color-ink-soft: #4a5550;
+  --color-paper: #fbf8f2;
+  --color-paper-2: #f2ebdd;
+  --color-line: #e3dac8;
+
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+
+  --spacing-18: 4.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .eyebrow {
+    @apply font-heading text-sm font-semibold tracking-[0.18em] text-maroon uppercase;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply bg-brand-dark text-white hover:bg-brand-deep;
+  }
+  .btn-ghost {
+    @apply border border-ink/20 text-ink hover:border-ink/50;
+  }
+  /* Long-form reading text uses the serif. */
+  .prose {
+    @apply font-serif;
+  }
+  .prose :where(h2, h3, h4) {
+    @apply font-heading tracking-tight;
+  }
 }

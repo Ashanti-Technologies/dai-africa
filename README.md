@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DAI-Africa website
 
-## Getting Started
+Next.js 16 (App Router, Cache Components) + Sanity CMS. Studio is embedded at `/studio`.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Create a Sanity project at sanity.io/manage (dataset `production`). Under **API → CORS origins** add `http://localhost:3000` and the production URL with *Allow credentials*.
+2. `cp .env.example .env.local` and fill in the values.
+3. `pnpm install && pnpm dev` → site on :3000, CMS on `/studio`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Content migration (one-off)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npx sanity login` once, then `npx sanity exec scripts/seed.mjs --with-user-token` loads Home, Theory of Change, team, projects and publications
+(from `../content` and `../old-website`). `node scripts/seed.mjs --dry-run` validates without uploading. Delete `scripts/` once content is live.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Publishing / cache
 
-## Learn More
+Pages are fully static and cached per document type. Add a Sanity webhook
+(**API → Webhooks**): URL `https://<site>/api/revalidate`, trigger on create/update/delete,
+projection `{_type}`, secret = `SANITY_REVALIDATE_SECRET`. Publishing in Studio then refreshes the site.
 
-To learn more about Next.js, take a look at the following resources:
+## Where things live
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `sanity/schema.ts` — content model · `sanity.config.ts` — Studio
+- `lib/sanity.ts` — queries + cached fetch (types from `sanity.types.ts`; run `pnpm typegen` after changing schema or queries) · `lib/seo.ts`, `lib/og.tsx` — metadata & share images
+- `components/site.tsx` — shared UI · `app/(site)/` — pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sanity data is cached across builds in `.next/cache` (and in Vercel's data cache). Publishing goes through the webhook,
+so that's normally invisible. If you switch project/dataset, delete `.next/cache` locally, or redeploy on Vercel
+without the build cache.
