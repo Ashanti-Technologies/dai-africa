@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { MotionConfig, motion, useScroll, useTransform, type Variants } from "motion/react";
+import { createContext, use, useRef } from "react";
+import { MotionConfig, motion, useMotionTemplate, useScroll, useTransform, type MotionValue, type Variants } from "motion/react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -62,17 +62,33 @@ export function Parallax({ children, className, distance = 40 }: { children: Rea
   );
 }
 
-/** Wraps content with a rail on its left that fills as the content scrolls through view. */
-export function ProgressRail({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end 0.7"] });
+const StackProgress = createContext<{ progress: MotionValue<number>; total: number } | null>(null);
+
+/** Ordered list of <StackCard>s that pin near the top and pile up as the page scrolls. */
+export function Stack({ children, total, className = "" }: { children: React.ReactNode; total: number; className?: string }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   return (
-    <div ref={ref} className={`relative ${className}`}>
-      <div aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-0.5 rounded-full bg-white/10">
-        <motion.div className="h-full w-full origin-top rounded-full bg-sand" style={{ scaleY: scrollYProgress }} />
-      </div>
+    <ol ref={ref} className={className}>
+      <StackProgress value={{ progress: scrollYProgress, total }}>{children}</StackProgress>
+    </ol>
+  );
+}
+
+/** Sticks a little lower than the card before it (so earlier cards peek out), then sinks back as later cards cover it. */
+export function StackCard({ children, index }: { children: React.ReactNode; index: number }) {
+  const { progress, total } = use(StackProgress)!;
+  const last = index === total - 1;
+  const scale = useTransform(progress, [index / total, 1], [1, 1 - (total - 1 - index) * 0.04]);
+  const brightness = useTransform(progress, [index / total, 1], [1, last ? 1 : 0.75]);
+  const filter = useMotionTemplate`brightness(${brightness})`;
+  // Pinned only where a card fits on screen; short phones get a plain list so no text is covered unread.
+  return (
+    <motion.li
+      style={{ scale, filter, top: `calc(6.5rem + ${index * 1.25}rem)` }}
+      className={`origin-top ${last ? "" : "mb-6 lg:mb-[35vh] [@media(min-height:50rem)]:mb-[35vh]"} lg:sticky [@media(min-height:50rem)]:sticky`}>
       {children}
-    </div>
+    </motion.li>
   );
 }
 

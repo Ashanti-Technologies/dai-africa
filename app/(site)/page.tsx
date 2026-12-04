@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Arcs, Citation, Container, JsonLd, RichText, SanityImage } from "@/components/site";
 import { getHome, getPublications, getSettings, getTeam } from "@/lib/sanity";
 import { pageMetadata } from "@/lib/seo";
-import { Parallax, ProgressRail, Reveal, Stagger, StaggerItem, ZoomIn } from "@/components/motion";
-import { MagicCard } from "@/components/ui/magic-card";
+import { Parallax, Reveal, Stack, StackCard, Stagger, StaggerItem, ZoomIn } from "@/components/motion";
+import { SteepScroll } from "@/components/steep-scroll";
 import { TextReveal } from "@/components/ui/text-reveal";
 import { SITE, telHref } from "@/lib/site";
 
@@ -101,63 +101,35 @@ export default async function HomePage() {
 
       {/* STEEP */}
       {!!home?.pillars?.length && (
-        <section className="py-20 sm:py-28">
-          <Container>
-            <Reveal className="max-w-3xl">
-              {home.focusTagline && <p className="eyebrow">{home.focusTagline}</p>}
-              <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">{home.focusTitle}</h2>
-              {home.focusSubtitle && <p className="mt-5 text-lg text-ink-soft">{home.focusSubtitle}</p>}
-            </Reveal>
-            <Stagger as="ol" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {home.pillars.map((p) => (
-                <StaggerItem key={p._key} className="flex">
-                  <MagicCard className="w-full">
-                    <div className="flex h-full flex-col p-6">
-                      <span
-                        aria-hidden="true"
-                        className="inline-block origin-bottom-left font-heading text-6xl font-bold transition-transform duration-500 group-hover:scale-110 text-brand"
-                      >
-                        {p.letter}
-                      </span>
-                      <h3 className="mt-4 font-heading text-lg font-semibold leading-snug">{p.title}</h3>
-                      {p.description && <p className="mt-2 text-ink-soft">{p.description}</p>}
-                    </div>
-                  </MagicCard>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </Container>
-        </section>
+        <SteepScroll tagline={home.focusTagline} title={home.focusTitle} subtitle={home.focusSubtitle} pillars={home.pillars} />
       )}
 
       {/* Principles */}
       {!!home?.principles?.length && (
         <section className="bg-brand-deep py-20 text-paper sm:py-28">
-          <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-            <div className="lg:sticky lg:top-28 lg:self-start">
+          <Container>
+            <Reveal className="max-w-3xl">
               {home.principlesTagline && <p className="eyebrow !text-sand">{home.principlesTagline}</p>}
-              <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">{home.principlesTitle}</h2>
-            </div>
-            <ProgressRail className="pl-6 sm:pl-8">
-              <ol className="space-y-6">
-                {home.principles.map((p, i) => (
-                  <li key={p._key}>
-                    <Reveal className="grid gap-6 rounded-2xl bg-white/5 p-6 ring-1 ring-white/10 sm:grid-cols-[9rem_1fr]">
-                      <div className="hidden aspect-square overflow-hidden rounded-xl sm:block">
-                        <ZoomIn className="h-full">
-                          <SanityImage image={p.image} alt="" sizes="9rem" className="h-full" />
-                        </ZoomIn>
-                      </div>
-                      <div>
-                        <p className="font-heading text-sm font-semibold text-sand">0{i + 1}</p>
-                        <h3 className="mt-1 font-heading text-xl font-semibold">{p.title}</h3>
-                        {p.body && <p className="mt-3 leading-relaxed text-paper/80">{p.body}</p>}
-                      </div>
-                    </Reveal>
-                  </li>
-                ))}
-              </ol>
-            </ProgressRail>
+              <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">{home.principlesTitle}</h2>
+            </Reveal>
+            <Stack className="mt-14" total={home.principles.length}>
+              {home.principles.map((p, i) => (
+                <StackCard key={p._key} index={i}>
+                  <article className="grid overflow-hidden rounded-[2rem] bg-paper text-ink shadow-2xl shadow-black/30 lg:min-h-[min(34rem,70vh)] lg:grid-cols-[1.1fr_1fr]">
+                    <div className="h-52 overflow-hidden sm:h-72 lg:h-auto">
+                      <ZoomIn className="h-full">
+                        <SanityImage image={p.image} alt="" sizes="(min-width: 1024px) 36rem, 100vw" className="h-full" />
+                      </ZoomIn>
+                    </div>
+                    <div className="flex flex-col p-7 sm:p-10 lg:p-12">
+                      <p aria-hidden="true" className="font-heading text-5xl font-semibold text-sand sm:text-6xl">0{i + 1}</p>
+                      <h3 className="mt-auto pt-8 font-heading text-2xl font-semibold leading-tight sm:text-3xl">{p.title}</h3>
+                      {p.body && <p className="mt-4 leading-relaxed text-ink-soft">{p.body}</p>}
+                    </div>
+                  </article>
+                </StackCard>
+              ))}
+            </Stack>
           </Container>
         </section>
       )}
