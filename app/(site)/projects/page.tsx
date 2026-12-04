@@ -27,14 +27,14 @@ export default async function ProjectsPage() {
           {groups.map((g) => (
             <section key={g.area} id={slugify(g.area)} aria-labelledby={`${slugify(g.area)}-h`} className="scroll-mt-28">
               <p className="eyebrow">Thematic area</p>
-              <h2 id={`${slugify(g.area)}-h`} className="mt-2 font-heading text-3xl font-bold tracking-tight">{g.area}</h2>
+              <h2 id={`${slugify(g.area)}-h`} className="mt-2 font-heading text-3xl font-semibold tracking-tight">{g.area}</h2>
               <ul className="mt-8 grid gap-6 md:grid-cols-2">
                 {g.items.map((p) => (
                   <li key={p._id}>
                     <Link href={`/projects/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-lg">
                       <SanityImage image={p.image} alt="" sizes="(min-width: 768px) 560px, 100vw" className="aspect-[16/8]" />
                       <div className="flex flex-1 flex-col p-6">
-                        <h3 className="font-heading text-xl font-bold leading-snug group-hover:text-brand-dark">{p.title}</h3>
+                        <h3 className="font-heading text-xl font-semibold leading-snug group-hover:text-brand-dark">{p.title}</h3>
                         <p className="mt-3 flex-1 text-ink-soft">{p.summary}</p>
                         {!!p.partners?.length && <p className="mt-4 text-sm text-ink-soft"><span className="font-semibold text-ink">Partners:</span> {p.partners.join(", ")}</p>}
                         <span className="mt-5 text-sm font-semibold text-brand-dark">Read more →</span>

@@ -88,7 +88,7 @@ export function PageHeader({ eyebrow, title, intro }: { eyebrow?: string; title:
       <Arcs animated className="pointer-events-none absolute -right-16 -bottom-24 h-80 w-80 opacity-60 sm:h-[26rem] sm:w-[26rem]" />
       <Container className="relative py-16 sm:py-24">
         {eyebrow && <p className="eyebrow rise">{eyebrow}</p>}
-        <h1 style={{ animationDelay: "80ms" }} className="rise mt-3 max-w-3xl font-heading text-4xl font-bold tracking-tight text-ink sm:text-5xl">{title}</h1>
+        <h1 style={{ animationDelay: "80ms" }} className="rise mt-3 max-w-3xl font-heading text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{title}</h1>
         {intro && <p style={{ animationDelay: "160ms" }} className="rise mt-5 max-w-2xl text-lg text-ink-soft sm:text-xl">{intro}</p>}
       </Container>
     </header>
@@ -151,10 +151,10 @@ export function Citation({ pub, showAbstract = false }: { pub: Publication; show
 
 export function Header() {
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
       <Container className="site-header-bar flex h-18 items-center justify-between gap-6">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="DAI-Africa home">
-          <NextImage src="/brand/logo-horizontal.png" alt="DAI-Africa — Development Advocacy Initiative – Africa" width={180} height={56} preload />
+          <NextImage src="/brand/mark-transparent.png" alt="DAI-Africa — Development Advocacy Initiative – Africa" width={42} height={46} preload />
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-[0.95rem] font-medium text-ink">
@@ -211,13 +211,11 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
     <footer id="contact" className="scroll-mt-20 bg-ink text-paper">
       <Container className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <div className="inline-block rounded-xl bg-paper p-3">
-            <NextImage src="/brand/logo-horizontal.png" alt="DAI-Africa" width={200} height={62} />
-          </div>
+          <NextImage src="/brand/logo-horizontal-reversed.png" alt="DAI-Africa" width={220} height={74} />
           <p className="mt-6 max-w-sm text-paper/75">{SITE.description}</p>
         </div>
         <div>
-          <h2 className="font-heading text-sm font-semibold uppercase tracking-wider text-sand">Contact</h2>
+          <h2 className="font-sans text-sm font-semibold uppercase tracking-wider text-sand">Contact</h2>
           <address className="mt-4 space-y-2 not-italic text-paper/85">
             <p className="whitespace-pre-line">{address}</p>
             <p>
@@ -244,7 +242,7 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
           )}
         </div>
         <nav aria-label="Footer">
-          <h2 className="font-heading text-sm font-semibold uppercase tracking-wider text-sand">Explore</h2>
+          <h2 className="font-sans text-sm font-semibold uppercase tracking-wider text-sand">Explore</h2>
           <ul className="mt-4 space-y-2 text-paper/85">
             {NAV.map((n) => (
               <li key={n.href}>

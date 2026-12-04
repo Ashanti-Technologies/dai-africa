@@ -14,9 +14,9 @@
   --color-paper-2: #f2ebdd;
   --color-line: #e3dac8;
 
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
   --spacing-18: 4.5rem;
 }
@@ -36,7 +36,7 @@
 
 @layer components {
   .eyebrow {
-    @apply font-heading text-sm font-semibold tracking-[0.18em] text-maroon uppercase;
+    @apply font-sans text-sm font-semibold tracking-[0.18em] text-maroon uppercase;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition-[color,background-color,border-color,box-shadow,translate,scale] duration-200 hover:-translate-y-px hover:shadow-lg hover:shadow-brand-deep/15 active:translate-y-0 active:scale-[0.98];

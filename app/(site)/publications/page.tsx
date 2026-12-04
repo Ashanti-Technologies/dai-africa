@@ -31,7 +31,7 @@ export default async function PublicationsPage() {
       <Container className="py-14 sm:py-20">
         {years.map((y) => (
           <section key={y} aria-labelledby={`y${y}`} className="grid gap-6 border-t border-line py-10 first:border-0 first:pt-0 lg:grid-cols-[10rem_1fr]">
-            <h2 id={`y${y}`} className="font-heading text-4xl font-extrabold text-sand">{y}</h2>
+            <h2 id={`y${y}`} className="font-heading text-4xl font-bold text-sand">{y}</h2>
             <div className="divide-y divide-line">
               {pubs.filter((p) => p.year === y).map((p) => (
                 <Citation key={p._id} pub={p} showAbstract />

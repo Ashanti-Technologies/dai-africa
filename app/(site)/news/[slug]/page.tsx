@@ -55,7 +55,7 @@ async function Post({ params }: Pick<PageProps<"/news/[slug]">, "params">) {
       />
       <Container className="max-w-3xl py-14 sm:py-20">
         <Link href="/news" className="text-sm font-semibold text-brand-dark hover:underline">← News & Insights</Link>
-        <h1 className="mt-6 font-heading text-4xl font-bold tracking-tight sm:text-5xl">{p.title}</h1>
+        <h1 className="mt-6 font-heading text-4xl font-semibold tracking-tight sm:text-5xl">{p.title}</h1>
         <p className="mt-5 text-ink-soft">
           <time dateTime={p.publishedAt}>{formatDate(p.publishedAt)}</time>
           {p.author && <> · {p.author.name}, {p.author.role}</>}

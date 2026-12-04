@@ -24,7 +24,7 @@ export default async function NewsPage() {
                 <Link href={`/news/${p.slug}`} className="group flex h-full flex-col">
                   <SanityImage image={p.coverImage} alt="" sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw" className="aspect-[3/2] rounded-2xl" />
                   <time dateTime={p.publishedAt} className="mt-4 text-sm font-semibold text-maroon">{formatDate(p.publishedAt)}</time>
-                  <h2 className="mt-2 font-heading text-xl font-bold leading-snug group-hover:text-brand-dark">{p.title}</h2>
+                  <h2 className="mt-2 font-heading text-xl font-semibold leading-snug group-hover:text-brand-dark">{p.title}</h2>
                   <p className="mt-2 text-ink-soft">{p.excerpt}</p>
                 </Link>
               </li>

@@ -56,7 +56,7 @@ async function Project({ params }: Pick<PageProps<"/projects/[slug]">, "params">
             <span className="mx-2">/</span>
             <Link href={`/projects#${slugify(p.thematicArea)}`} className="hover:text-brand-dark">{p.thematicArea}</Link>
           </nav>
-          <h1 className="mt-5 max-w-4xl font-heading text-4xl font-bold tracking-tight sm:text-5xl">{p.title}</h1>
+          <h1 className="mt-5 max-w-4xl font-heading text-4xl font-semibold tracking-tight sm:text-5xl">{p.title}</h1>
           <p className="mt-5 max-w-3xl text-lg text-ink-soft sm:text-xl">{p.summary}</p>
           {!!p.partners?.length && (
             <p className="mt-6 text-sm">
@@ -71,7 +71,7 @@ async function Project({ params }: Pick<PageProps<"/projects/[slug]">, "params">
         <RichText value={p.body} className="mx-auto max-w-3xl" />
         {!!p.outputs?.length && (
           <section aria-labelledby="outputs" className="mx-auto mt-16 max-w-3xl rounded-[2rem] border border-line bg-white px-6 py-8 sm:px-10">
-            <h2 id="outputs" className="font-heading text-2xl font-bold">Research outputs</h2>
+            <h2 id="outputs" className="font-heading text-2xl font-semibold">Research outputs</h2>
             <div className="divide-y divide-line">
               {p.outputs.map((o) => (
                 <Citation key={o._id} pub={o} showAbstract />

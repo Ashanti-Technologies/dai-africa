@@ -34,7 +34,7 @@ export default async function TeamPage() {
             <article key={m._id} id={m.slug} className="grid scroll-mt-28 gap-10 border-t border-line pt-14 first:border-0 first:pt-0 lg:grid-cols-[18rem_1fr]">
               <div className="lg:sticky lg:top-28 lg:self-start">
                 <SanityImage image={m.photo} alt={`Portrait of ${m.name}`} sizes="(min-width: 1024px) 288px, 60vw" className="aspect-[4/5] max-w-72 rounded-2xl" />
-                <h2 className="mt-5 font-heading text-2xl font-bold leading-tight">{m.name}</h2>
+                <h2 className="mt-5 font-heading text-2xl font-semibold leading-tight">{m.name}</h2>
                 <p className="mt-1 font-semibold text-maroon">{m.role}</p>
               </div>
               <div>
